@@ -13,5 +13,12 @@
     "working": "#a78bfa"
   },
   "font": "Fira Code Light",
-  "font_size": 15
+  "font_size": 15,
+  "layouts": {
+    "my-herdr": {
+      "sidebar_button": "hide",
+      "space_marks": "color",
+      "pane_gaps": "off"
+    }
+  }
 }

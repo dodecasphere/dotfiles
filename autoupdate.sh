@@ -7,8 +7,9 @@
 # working tree isn't clean, it skips the pull and logs a warning instead of
 # stashing, so in-progress edits on a given machine are never silently moved.
 #
-# Also, every run: `hc update` (Linux) and a re-render of the Herdr agent
-# skills, so both track upgrades without a provision run.
+# Also, every run: `hc update` (Linux), a re-render of the Herdr agent
+# skills, and a rebuild of the my-herdr layout (mac), so all track upgrades
+# without a provision run.
 #
 # Deliberately does NOT run provision.sh — that installs new formulae/casks
 # and can touch macOS defaults, too heavy/risky to run unattended every day.
@@ -53,6 +54,10 @@ fi
 # Re-render the Herdr agent skills so they match upgraded binaries (brew
 # upgrades herdr nightly; hc may have just updated).
 bash provisioning/shared/agent-skills.sh >> "$LOG_FILE" 2>&1 || log "WARN: agent skill render failed"
+# Rebuild my-herdr and my-sheet-tabs from the shipped layout and mod (mac only).
+if [ "$(uname)" = Darwin ]; then
+  bash provisioning/mac/herdr-layout.sh >> "$LOG_FILE" 2>&1 || log "WARN: my-herdr build failed"
+fi
 
 if [ -n "$(git status --porcelain)" ]; then
   log "SKIP: working tree dirty, not pulling"

@@ -37,6 +37,7 @@ if [[ "$1" == "--mac" ]]; then
     source provisioning/shared/secrets.sh
     source provisioning/mac/ssh.sh
     source provisioning/mac/herdr.sh
+    source provisioning/mac/herdr-layout.sh
     source provisioning/mac/git.sh
     source provisioning/mac/php.sh
 
