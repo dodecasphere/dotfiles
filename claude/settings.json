@@ -195,7 +195,8 @@
     "typesafe@typesafe-ai": true,
     "ponytail@ponytail": true,
     "builder@builder": true,
-    "clangd-lsp@claude-plugins-official": true
+    "clangd-lsp@claude-plugins-official": true,
+    "agent-mods@personal-skills": true
   },
   "extraKnownMarketplaces": {
     "personal-skills": {
