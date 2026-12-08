@@ -119,8 +119,8 @@ Rule: start minimal, load more only when the task proves it needs it.
   Rephrase using periods, commas, or parentheses instead.
 
 ## Writing emails and personal prose (my voice)
-Use the `my:writer` skill. My voice rules live in its `references/voice.md`,
-not here.
+Use the `my:writer` skill. My voice rules live in the private file
+`~/.claude/writer/voice.md` (kept out of every repo), not here.
 
 ## Using GitHub
 - Use the `gh` CLI for GitHub operations rather than raw API calls or guessing
