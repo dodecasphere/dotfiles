@@ -26,7 +26,10 @@ if [ -x "$claude_bin" ] && [ -z "${SKIP_PLAYWRIGHT:-}" ]; then
   if "$claude_bin" mcp get playwright >/dev/null 2>&1; then
     echo "playwright MCP already registered — skipping"
   else
-    "$claude_bin" mcp add playwright -s user -- npx -y @playwright/mcp@latest
+    # --isolated: a fresh in-memory Chrome profile per session. Without it every
+    # session shares one profile, and a session killed mid-run (a closed pane)
+    # leaves it marked crashed, so the next Chrome asks to restore tabs.
+    "$claude_bin" mcp add playwright -s user -- npx -y @playwright/mcp@latest --allow-unrestricted-file-access --isolated
   fi
 fi
 
