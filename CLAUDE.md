@@ -20,6 +20,8 @@ Personal dotfiles for macOS (primary) and Linux (headless Ubuntu/Debian server, 
 
 `provision.sh --forge` is for a Laravel Forge server (Crestlite), run as the `forge` user. Forge owns apt, PHP, Node, composer, the firewall, sshd, swap and `~/.ssh`, so this mode touches none of them and skips secrets. It installs brew, the curated `provisioning/forge/formulae.sh` (never anything that is or pulls in php, node, python or git, since brew's bin shadows `/usr/bin`), Claude Code without the Playwright MCP or Chrome, Codex, the `provisioning/forge/crons.sh` crons, and zsh as the login shell. Global npm goes to `~/.local` through `NPM_CONFIG_PREFIX` in `~/.shell.local`, never `npm config set`, which would write through the `~/.npmrc` symlink into this repo.
 
+Tailscale on mac is the brew formula plus a root LaunchDaemon (`provisioning/mac/tailscale.sh`), not the cask: the cask's system extension is refused by system policy on managed Macs. `sudo brew services start` installs `/Library/LaunchDaemons/sh.brew.tailscale.plist` with RunAtLoad and KeepAlive, so it starts at boot with no login hook. Linux uses `linux/tailscale.sh`.
+
 Formulae: OS-agnostic ones go in `provisioning/shared/formulae.sh` (sourced by both platforms), macOS-only ones in `provisioning/mac/formulae.sh`, casks in `provisioning/mac/apps.sh`. The install guards (`formula`, `cask`, `mas_install`, `npm_global`, `pecl_install`, `composer_global`, `add_cron`) in `provisioning/shared/helpers.sh` skip anything installed, which is what makes re-running safe; they're also on the interactive shell via `~/.provisioning`.
 
 ## Claude Code config layer (`claude/`)
