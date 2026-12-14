@@ -2,6 +2,7 @@
   "cleanupPeriodDays": 365,
   "env": {
     "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "75",
+    "CLAUDE_CODE_ARTIFACT_AUTO_OPEN": "0",
     "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
     "CLAUDE_CODE_NO_FLICKER": "1",
     "DISABLE_ERROR_REPORTING": "1",
@@ -67,7 +68,6 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus[1m]",
   "hooks": {
     "PostToolUse": [
       {
@@ -85,6 +85,16 @@
             "type": "command",
             "command": "bash $HOME/.claude/hooks/crabby.sh",
             "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__claude-artifacts__publish_version|mcp__claude-artifacts__publish_files",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/open-artifact-work-profile.sh 2>/dev/null || true",
+            "timeout": 10
           }
         ]
       }
@@ -227,13 +237,18 @@
   },
   "feedbackDrafts": "notify",
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "fastMode": true,
   "awaySummaryEnabled": false,
   "theme": "auto",
   "autoCompactEnabled": true,
+  "switchModelsOnFlag": false,
   "autoContinueAtUsageLimit": true,
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
-  "switchModelsOnFlag": false
+  "agentPushNotifEnabled": true
 }
