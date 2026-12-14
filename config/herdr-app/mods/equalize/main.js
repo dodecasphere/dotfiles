@@ -7,9 +7,10 @@ import { exec, focused, props, closeOverlay, notify, checking } from "herdr";
 
 const q = (s) => "'" + s.replace(/'/g, "'\\''") + "'";
 
+// Remote cores install hc in ~/.local/bin, which a non-login sh lacks on PATH.
 async function rpc(method, params, on) {
   const req = JSON.stringify({ jsonrpc: "2.0", id: 1, method, params });
-  const r = await exec("sh", ["-c", `printf '%s\\n' ${q(req)} | hc connect`], { on });
+  const r = await exec("sh", ["-c", `PATH="$HOME/.local/bin:$PATH"; printf '%s\\n' ${q(req)} | hc connect`], { on });
   const reply = JSON.parse(r.stdout.split("\n")[0] || "{}");
   if (r.code !== 0 || reply.error || !reply.result) throw new Error(`${method}: ${JSON.stringify(reply.error) || r.stderr || "no reply"}`);
   return reply.result;
