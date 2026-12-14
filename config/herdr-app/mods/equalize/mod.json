@@ -1,0 +1,4 @@
+{
+  "place": "none",
+  "palette": [{ "title": "Equalize panes", "command": "mod.open", "args": { "name": "equalize" }, "words": "resize even split balance" }]
+}
