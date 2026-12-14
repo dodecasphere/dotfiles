@@ -8,6 +8,8 @@
 #
 # The only changes from stock:
 #   my-sheet-tabs  label(): a tab nobody named shows "folder › agent title".
+#                  An "Equalize panes" button left of Files, shown when the
+#                  tab has splits; it opens the tracked equalize mod.
 #                  sidebar.js is inlined, because a mod can't import a file
 #                  outside its folder or through a symlink.
 #   my-herdr       uses my-sheet-tabs instead of sheet-tabs.
@@ -68,6 +70,13 @@ function label(tab, lead) {
   return name === (tab.named ? tab.name : prog ?? "Terminal") ? folder : `${folder} › ${name}`;
 }
 '''
+# my-sheet-tabs: an "Equalize panes" button before Files (mods/equalize does the work).
+once(js, r'^\s*const onSheet = ', 'onSheet')
+files_btn = once(js, r'^\s*\.when\(panelIcons && enabled\.includes\("files"\).*$', 'Files button')
+indent = files_btn[:len(files_btn) - len(files_btn.lstrip())]
+js = js.replace(files_btn, indent + '.when(onSheet.length > 1, el => el.child(button("equalize", svg("mods/my-sheet-tabs/equalize.svg").size(15), "Equalize panes", () => run("mod.open", { name: "equalize" }))))\n' + files_btn)
+equalize_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M12 4.5v15M3.5 12h8.5"/></svg>\n'
+
 mod = json.dumps({"place": "none", "title": "My sheet tabs", "cloned_from": {"name": "sheet-tabs", "version": version}}) + "\n"
 
 # --- layout ---
@@ -87,6 +96,7 @@ stage = tempfile.mkdtemp(prefix=".my-sheet-tabs-", dir=f"{home}/mods")
 try:
     open(f"{stage}/main.js", "w").write(js)
     open(f"{stage}/mod.json", "w").write(mod)
+    open(f"{stage}/equalize.svg", "w").write(equalize_svg)
     check = subprocess.run(["herdr-app", "check", stage], capture_output=True, text=True)
     if check.returncode: die("check failed:\n" + check.stdout + check.stderr)
 finally:
@@ -101,5 +111,6 @@ def write(path, text):
 os.makedirs(out, exist_ok=True)
 write(f"{out}/main.js", js)
 write(f"{out}/mod.json", mod)
+write(f"{out}/equalize.svg", equalize_svg)
 write(f"{home}/layouts/my-herdr.json", layout_text)
 EOF
