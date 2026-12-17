@@ -127,7 +127,8 @@ function M.pin_buf(buf)
 end
 
 function M.setup()
-  vim.api.nvim_create_autocmd({ "InsertEnter", "BufModifiedSet" }, {
+  -- TextChanged, not BufModifiedSet: Neovim 0.13 removed that event.
+  vim.api.nvim_create_autocmd({ "InsertEnter", "TextChanged" }, {
     desc = "Pin preview tab when you start editing",
     callback = function(event)
       if vim.b[event.buf][M.VAR] then
