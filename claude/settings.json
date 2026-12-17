@@ -232,7 +232,8 @@
       "source": {
         "source": "git",
         "url": "git@github.com:dodecasphere/product-builder-plugin.git"
-      }
+      },
+      "autoUpdate": true
     }
   },
   "feedbackDrafts": "notify",
