@@ -39,6 +39,7 @@ formula "wget"                    # file downloader
 formula "eza"        # modern ls
 formula "bat"        # modern cat (syntax highlighting)
 formula "glow"       # renders Markdown in the terminal (tables, headings)
+formula "gemini-cli" # Google's Gemini agent CLI (a second drafter for synthetic test sets)
 formula "fd"         # modern find
 formula "ripgrep"    # modern grep (rg)
 formula "neovim"     # code viewer inside herdr panes (config/nvim, LazyVim)
