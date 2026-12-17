@@ -66,6 +66,22 @@ if [ -d "$PWD/config" ]; then
   done
 fi
 
+# --- glow on macOS ---------------------------------------------------------
+# glow reads ~/Library/Preferences/glow on macOS and ignores ~/.config/glow
+# (checked 2026-12-17, glow 3.1.0), so point it at the same config/glow file.
+if [[ "$(uname)" == "Darwin" && -f "$PWD/config/glow/glow.yml" ]]; then
+  glow_dst="$HOME/Library/Preferences/glow/glow.yml"
+  mkdir -p "$(dirname "$glow_dst")"
+  if [ -e "$glow_dst" ] && [ ! -L "$glow_dst" ]; then
+    mkdir -p "$HOME/$backup_dir"
+    echo "Backing up glow.yml in $HOME/$backup_dir/"
+    mv "$glow_dst" "$HOME/$backup_dir/glow.yml$(date +"%d-%m-%Y-%H:%M:%S")"
+  fi
+  rm -f "$glow_dst"
+  echo "Creating $glow_dst"
+  ln -s "$PWD/config/glow/glow.yml" "$glow_dst"
+fi
+
 # --- Claude Code config (~/.claude) ---------------------------------------
 # The canonical config lives in this repo's claude/ subtree. We symlink it into
 # ~/.claude, which is otherwise full of machine-local state (plugins/, projects/,

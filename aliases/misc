@@ -37,3 +37,9 @@ alias localip="ipconfig getifaddr en0"
 # Recover space by removing unavailable Xcode Simulators
 alias removesims='xcrun simctl delete unavailable'
 
+
+# glow: no word wrap, so wide Markdown tables keep one row per line. The config's
+# width: 0 only caps glow at 120 columns; the -w 0 flag is what turns wrap off.
+if command -v glow > /dev/null 2>&1; then
+    alias glow='glow -w 0'
+fi
