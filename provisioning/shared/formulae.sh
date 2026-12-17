@@ -38,6 +38,7 @@ formula "wget"                    # file downloader
 # Modern CLI tools
 formula "eza"        # modern ls
 formula "bat"        # modern cat (syntax highlighting)
+formula "glow"       # renders Markdown in the terminal (tables, headings)
 formula "fd"         # modern find
 formula "ripgrep"    # modern grep (rg)
 formula "neovim"     # code viewer inside herdr panes (config/nvim, LazyVim)
