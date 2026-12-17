@@ -15,7 +15,7 @@ HERDR_MACHINES=(
   "DulleCo|forge@67.205.154.110"
   "Home MacBook Air M1|michaeldulle@home-macbook-air-m1"
   "Foresight MacBook Pro M5|mikedulle@fsw-fvjhnh2lph"
-  "babyimsosorry|babyimsosorry"
+  "babyimsosorry|michaeldulle@babyimsosorry"
 )
 
 # Drop this machine's own entry, so provisioning a listed Mac doesn't add
